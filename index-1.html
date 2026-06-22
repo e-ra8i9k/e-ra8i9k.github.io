@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hello fuckers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+:root{
+  --red:#ef4444;
+  --rd:rgba(239,68,68,0.12);
+  --rg:rgba(239,68,68,0.22);
+  --rg2:rgba(239,68,68,0.08);
+  --blue:#3b82f6;
+  --bd:rgba(59,130,246,0.10);
+}
+
+[data-theme="dark"]{
+  --bg:#090909;
+  --sf:rgba(255,255,255,0.044);
+  --sfh:rgba(255,255,255,0.072);
+  --br:rgba(255,255,255,0.075);
+  --brh:rgba(239,68,68,0.24);
+  --hi:rgba(255,255,255,0.058);
+  --tx:#f0f0f0;
+  --mu:rgba(240,240,240,0.42);
+  --dm:rgba(240,240,240,0.22);
+  --nv:rgba(8,8,8,0.74);
+  --nvb:rgba(255,255,255,0.065);
+  --sh:0 8px 44px rgba(0,0,0,0.48);
+  --pl:rgba(239,68,68,0.09);
+  --plb:rgba(239,68,68,0.14);
+  --b1o:0.13;
+  --b2o:0.09;
+}
+
+[data-theme="light"]{
+  --bg:#f0f0f0;
+  --sf:rgba(255,255,255,0.62);
+  --sfh:rgba(255,255,255,0.82);
+  --br:rgba(0,0,0,0.065);
+  --brh:rgba(239,68,68,0.26);
+  --hi:rgba(255,255,255,0.88);
+  --tx:#111111;
+  --mu:rgba(17,17,17,0.42);
+  --dm:rgba(17,17,17,0.22);
+  --nv:rgba(230,230,230,0.80);
+  --nvb:rgba(0,0,0,0.065);
+  --sh:0 8px 44px rgba(0,0,0,0.09);
+  --pl:rgba(239,68,68,0.07);
+  --plb:rgba(239,68,68,0.15);
+  --b1o:0.055;
+  --b2o:0.045;
+}
+
+body{
+  font-family:'Inter',-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--tx);
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:background .32s ease,color .32s ease;
+  padding-bottom:116px;
+}
+
+.blob{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(100px);
+  pointer-events:none;
+  z-index:0;
+  will-change:transform;
+}
+.b1{
+  width:540px;height:540px;
+  background:var(--red);
+  opacity:var(--b1o);
+  top:-200px;left:-180px;
+  animation:bf 10s ease-in-out infinite;
+}
+.b2{
+  width:400px;height:400px;
+  background:var(--blue);
+  opacity:var(--b2o);
+  bottom:-130px;right:-130px;
+  animation:bf 13s ease-in-out infinite reverse;
+}
+.b3{
+  width:240px;height:240px;
+  background:var(--red);
+  opacity:calc(var(--b1o) * 0.5);
+  top:45%;right:-60px;
+  animation:bf 7s ease-in-out infinite 3s;
+}
+
+@keyframes bf{
+  0%,100%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(28px,22px) scale(1.07)}
+}
+
+.hero{
+  text-align:center;
+  padding:112px 24px 72px;
+  position:relative;
+  z-index:1;
+  max-width:700px;
+  margin:0 auto;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--sf);
+  backdrop-filter:blur(28px);
+  -webkit-backdrop-filter:blur(28px);
+  border:1px solid var(--br);
+  border-radius:999px;
+  padding:5px 15px 5px 11px;
+  font-size:10.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--mu);
+  margin-bottom:28px;
+  box-shadow:0 2px 12px rgba(0,0,0,.15),inset 0 1px 0 var(--hi);
+}
+
+.dot{
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--red);
+  box-shadow:0 0 10px 2px var(--red);
+  animation:dp 2.6s ease infinite;
+}
+@keyframes dp{
+  0%,100%{opacity:1;box-shadow:0 0 10px 2px var(--red)}
+  50%{opacity:.3;box-shadow:0 0 3px var(--red)}
+}
+
+.hero h1{
+  font-size:clamp(44px,11.5vw,96px);
+  font-weight:900;
+  letter-spacing:-.048em;
+  line-height:.91;
+  margin-bottom:24px;
+}
+
+.h1a{
+  background:linear-gradient(155deg,var(--tx) 0%,var(--mu) 160%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.h1b{
+  color:var(--red);
+  -webkit-text-fill-color:var(--red);
+  display:inline-block;
+  text-shadow:0 0 60px rgba(239,68,68,.25);
+}
+
+.hero-p{
+  font-size:clamp(13.5px,2.2vw,15.5px);
+  line-height:1.8;
+  color:var(--mu);
+  max-width:440px;
+  margin:0 auto 42px;
+  font-weight:400;
+}
+
+.hline{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+}
+.hl1{width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--red));opacity:.7}
+.hl2{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 10px var(--red)}
+.hl3{width:28px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--blue),transparent);opacity:.7}
+
+.w{
+  max-width:700px;
+  margin:0 auto;
+  padding:0 20px;
+  position:relative;
+  z-index:1;
+}
+
+.cards{
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+section{scroll-margin-top:32px}
+
+.g{
+  background:var(--sf);
+  backdrop-filter:blur(44px) saturate(180%);
+  -webkit-backdrop-filter:blur(44px) saturate(180%);
+  border:1px solid var(--br);
+  border-radius:22px;
+  padding:28px 26px;
+  position:relative;
+  overflow:hidden;
+  transition:background .22s ease,border-color .22s ease,transform .24s ease,box-shadow .24s ease;
+  box-shadow:var(--sh),inset 0 1px 0 var(--hi);
+}
+
+.g::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:50%;
+  background:linear-gradient(180deg,var(--hi) 0%,transparent 100%);
+  border-radius:22px 22px 0 0;
+  pointer-events:none;
+}
+
+.g::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:22px;
+  background:linear-gradient(135deg,rgba(255,255,255,.025) 0%,transparent 50%);
+  pointer-events:none;
+}
+
+.g:hover{
+  background:var(--sfh);
+  border-color:var(--brh);
+  transform:translateY(-3px);
+  box-shadow:var(--sh),0 0 0 1px var(--rg),0 20px 60px rgba(239,68,68,.08),inset 0 1px 0 var(--hi);
+}
+
+.sh{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-bottom:18px;
+}
+
+.si{
+  width:33px;height:33px;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--rd) 0%,var(--bd) 100%);
+  border:1px solid var(--rd);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  color:var(--red);
+  box-shadow:0 2px 8px var(--rg2);
+}
+.si svg{width:15px;height:15px}
+
+.sh h2{
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--mu);
+}
+
+.bt{
+  font-size:14.5px;
+  line-height:1.84;
+  color:var(--tx);
+  font-weight:400;
+}
+
+.bw{
+  display:inline-block;
+  filter:blur(4px);
+  transition:filter .28s ease;
+  cursor:pointer;
+  color:var(--red);
+  font-weight:600;
+  user-select:none;
+}
+.bw:hover,.bw.rev{filter:blur(0px)}
+
+.hl-list{display:flex;flex-direction:column}
+.hr{
+  display:flex;align-items:center;
+  gap:12px;
+  padding:10px 0;
+  border-bottom:1px solid var(--br);
+  font-size:14px;
+  color:var(--tx);
+  transition:color .2s;
+}
+.hr:last-child{border-bottom:none;padding-bottom:0}
+.hr:first-child{padding-top:0}
+.hr:hover{color:var(--tx)}
+
+.hd{
+  width:5px;height:5px;
+  border-radius:50%;
+  background:var(--red);
+  box-shadow:0 0 7px var(--rg);
+  flex-shrink:0;
+}
+
+.pe{
+  display:flex;flex-direction:column;
+  align-items:center;gap:10px;
+  padding:10px 0 4px;
+}
+.pebox{
+  width:44px;height:44px;
+  border-radius:12px;
+  border:1.5px dashed var(--br);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--dm);
+}
+.pebox svg{width:19px;height:19px}
+.pnone{font-size:13.5px;color:var(--mu);font-weight:400}
+
+.lg{display:flex;flex-wrap:wrap;gap:8px}
+.lp{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--pl);
+  border:1px solid var(--plb);
+  border-radius:999px;
+  padding:7px 14px;
+  font-size:12.5px;font-weight:500;
+  color:var(--tx);
+  transition:all .2s ease;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  cursor:default;
+}
+.lp:hover{
+  background:var(--rd);
+  border-color:var(--rg);
+  transform:translateY(-2px);
+  box-shadow:0 4px 16px var(--rg2);
+}
+
+.nav{
+  position:fixed;
+  bottom:18px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:900;
+  display:flex;
+  align-items:center;
+  gap:1px;
+  background:var(--nv);
+  backdrop-filter:blur(52px) saturate(240%);
+  -webkit-backdrop-filter:blur(52px) saturate(240%);
+  border:1px solid var(--nvb);
+  border-radius:999px;
+  padding:6px 8px;
+  box-shadow:0 18px 64px rgba(0,0,0,.38),0 2px 8px rgba(0,0,0,.2),inset 0 1px 0 var(--hi);
+  transition:background .32s,border-color .32s;
+}
+
+.ni{
+  display:flex;flex-direction:column;
+  align-items:center;gap:2px;
+  padding:7px 13px;
+  border-radius:999px;
+  text-decoration:none;
+  color:var(--mu);
+  font-size:9.5px;font-weight:600;
+  letter-spacing:.04em;
+  transition:all .18s ease;
+  border:none;background:transparent;
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+  white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+}
+.ni svg{width:16px;height:16px;transition:all .18s}
+.ni:hover,.ni.on{background:var(--rd);color:var(--red)}
+
+.nsep{
+  width:1px;height:20px;
+  background:var(--br);
+  margin:0 4px;
+  flex-shrink:0;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.hero{animation:fadeUp .52s ease both}
+section:nth-child(1) .g{animation:fadeUp .52s .08s ease both}
+section:nth-child(2) .g{animation:fadeUp .52s .15s ease both}
+section:nth-child(3) .g{animation:fadeUp .52s .22s ease both}
+section:nth-child(4) .g{animation:fadeUp .52s .29s ease both}
+
+@media(max-width:520px){
+  .hero{padding:82px 16px 54px}
+  .g{padding:22px 17px}
+  .ni{padding:6px 9px;font-size:9px}
+  .nav{padding:5px 6px;bottom:14px}
+}
+@media(max-width:380px){
+  .ni span{display:none}
+  .ni{padding:9px 12px}
+  .ni svg{width:17px;height:17px}
+}
+</style>
+</head>
+<body id="top">
+
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="blob b3"></div>
+
+<header class="hero">
+  <div class="badge"><span class="dot"></span>site made by e_ra8i9k</div>
+  <h1><span class="h1a">hello </span><span class="h1b">fuckers</span></h1>
+  <p class="hero-p">if you are viewing this it is bc my insta account is now fucking public but fuck y'all cuz y'all are bitches</p>
+  <div class="hline">
+    <div class="hl1"></div>
+    <div class="hl2"></div>
+    <div class="hl3"></div>
+  </div>
+</header>
+
+<main class="w">
+  <div class="cards">
+
+    <section id="about">
+      <div class="g">
+        <div class="sh">
+          <div class="si">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+            </svg>
+          </div>
+          <h2>About Me</h2>
+        </div>
+        <p class="bt">my name is i ain't telling y'all, i am 14, uh i grew up in a bad household which ended up leading me to do stupid shit, like fighting, and doing <span class="bw" title="tap to reveal">drugs</span>. now i stopped that shit at 11 but now i live in a better household, so now i hope that i can actually get something worth in my life</p>
+      </div>
+    </section>
+
+    <section id="hobbies">
+      <div class="g">
+        <div class="sh">
+          <div class="si">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <h2>Hobbies</h2>
+        </div>
+        <div class="hl-list">
+          <div class="hr"><span class="hd"></span>doing lame shit</div>
+          <div class="hr"><span class="hd"></span>coding and coding, and rotting my brain by coding</div>
+          <div class="hr"><span class="hd"></span>exploiting in game</div>
+          <div class="hr"><span class="hd"></span>playing roblox with my friend aiden</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="g">
+        <div class="sh">
+          <div class="si">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h2>Projects</h2>
+        </div>
+        <div class="pe">
+          <div class="pebox">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="12"/>
+              <line x1="12" y1="16" x2="12.01" y2="16"/>
+            </svg>
+          </div>
+          <p class="pnone">none, none, and none!</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages">
+      <div class="g">
+        <div class="sh">
+          <div class="si">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="2" y1="12" x2="22" y2="12"/>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+            </svg>
+          </div>
+          <h2>Languages</h2>
+        </div>
+        <div class="lg">
+          <div class="lp">🇺🇸 | English</div>
+          <div class="lp">🇧🇷 | Brazilian Portuguese</div>
+          <div class="lp">🇷🇺 | Russian</div>
+          <div class="lp">🇩🇪 | German</div>
+          <div class="lp">🇪🇸 | Spanish</div>
+          <div class="lp">🇫🇷 | French</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<nav class="nav">
+  <a class="ni on" href="#top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+      <polyline points="9 22 9 12 15 12 15 22"/>
+    </svg>
+    <span>home</span>
+  </a>
+  <a class="ni" href="#about">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+    </svg>
+    <span>about</span>
+  </a>
+  <a class="ni" href="#hobbies">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+    </svg>
+    <span>hobbies</span>
+  </a>
+  <a class="ni" href="#projects">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+    </svg>
+    <span>projects</span>
+  </a>
+  <a class="ni" href="#languages">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <line x1="2" y1="12" x2="22" y2="12"/>
+      <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+    </svg>
+    <span>langs</span>
+  </a>
+  <div class="nsep"></div>
+  <button class="ni" id="tBtn">
+    <svg id="tIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="5"/>
+      <line x1="12" y1="1" x2="12" y2="3"/>
+      <line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/>
+      <line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+    </svg>
+    <span id="tLbl">light</span>
+  </button>
+</nav>
+
+<script>
+const html=document.documentElement;
+const tBtn=document.getElementById('tBtn');
+const tIco=document.getElementById('tIco');
+const tLbl=document.getElementById('tLbl');
+
+const SUN=`<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>`;
+const MOON=`<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>`;
+
+function setTheme(t){
+  html.setAttribute('data-theme',t);
+  tIco.innerHTML=t==='dark'?SUN:MOON;
+  tLbl.textContent=t==='dark'?'light':'dark';
+  try{localStorage.setItem('_th',t)}catch(e){}
+}
+
+(function(){
+  let s='dark';
+  try{s=localStorage.getItem('_th')||'dark'}catch(e){}
+  setTheme(s);
+})();
+
+tBtn.addEventListener('click',()=>{
+  setTheme(html.getAttribute('data-theme')==='dark'?'light':'dark');
+});
+
+document.querySelectorAll('.bw').forEach(el=>{
+  el.addEventListener('click',()=>el.classList.toggle('rev'));
+});
+
+const links=document.querySelectorAll('.ni[href]');
+const ids=['about','hobbies','projects','languages'];
+
+function spy(){
+  let cur='top';
+  ids.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el&&window.scrollY+160>=el.offsetTop)cur=id;
+  });
+  links.forEach(a=>{
+    const h=a.getAttribute('href');
+    a.classList.toggle('on',h==='#'+cur||(cur==='top'&&h==='#top'));
+  });
+}
+
+window.addEventListener('scroll',spy,{passive:true});
+spy();
+</script>
+</body>
+</html>
